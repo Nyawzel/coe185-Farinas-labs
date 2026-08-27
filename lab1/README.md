@@ -36,7 +36,7 @@ The button is active low because the input reads LOW when the button is pressed.
 
 Q3: What is the major limitation of _delay_ms() in a complex application?
 
-The major limitation is that _delay_ms() blocks the CPU while it waits. During the delay, the program cannot immediately perform other tasks or respond to other inputs. This can become a problem in more complex applications where multiple tasks need to run at the same time. A timer or non-blocking timing method would be more suitable in those situations.
+The major limitation is that _delay_ms() blocks the CPU while it waits. During the delay, the program cannot immediately perform other tasks or respond to other inputs. This can become a problem in more complex applications where multiple tasks need to run at the same time.
 
 Q4: What happens if you forget to enable the pull-up resistor?
 
