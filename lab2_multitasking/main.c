@@ -42,7 +42,7 @@ void system_tick_init(void) {
 
 void task_blink_status_led(void) {
     static uint32_t last_toggle_time = 0;
-    if ((get_system_ticks() - last_toggle_time) >= 500) { // 500ms interval
+    if ((get_system_ticks() - last_toggle_time) >= 200) { // 500ms interval
         // Toggle the LED using your gpio_write/gpio_read functions.
 		uint8_t led_state = gpio_read(STATUS_LED_PORT, STATUS_LED_PIN);
 		gpio_write(STATUS_LED_PORT, STATUS_LED_PIN, led_state == GPIO_PIN_HIGH ? GPIO_PIN_LOW : GPIO_PIN_HIGH);

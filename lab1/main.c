@@ -30,22 +30,22 @@ _delay_ms(DOT_LENGTH_MS);
 
 int main(void) {
 gpio_set_direction(LED_PORT, LED_PIN, GPIO_PIN_OUTPUT);
-gpio_set_direction(M_BUTTON_PORT, M_BUTTON_PIN, GPIO_PIN_INPUT);
-gpio_set_pullup(M_BUTTON_PORT, M_BUTTON_PIN, 1);
-gpio_set_direction(S_BUTTON_PORT, S_BUTTON_PIN, GPIO_PIN_INPUT);
-gpio_set_pullup(S_BUTTON_PORT, S_BUTTON_PIN, 1);
-gpio_set_direction(U_BUTTON_PORT, U_BUTTON_PIN, GPIO_PIN_INPUT);
-gpio_set_pullup(U_BUTTON_PORT, U_BUTTON_PIN, 1);
+gpio_set_direction(M_BUTTON_PORT, M_BUTTON_PIN, GPIO_PIN_OUTPUT);
+//gpio_set_pullup(M_BUTTON_PORT, M_BUTTON_PIN, 1);
+gpio_set_direction(S_BUTTON_PORT, S_BUTTON_PIN, GPIO_PIN_OUTPUT);
+//gpio_set_pullup(S_BUTTON_PORT, S_BUTTON_PIN, 1);
+gpio_set_direction(U_BUTTON_PORT, U_BUTTON_PIN, GPIO_PIN_OUTPUT);
+//gpio_set_pullup(U_BUTTON_PORT, U_BUTTON_PIN, 1);
 
 while (1) {
 if (gpio_read(M_BUTTON_PORT, M_BUTTON_PIN) == GPIO_PIN_LOW) {
-dash(); dash(); _delay_ms(DOT_LENGTH_MS * 2);
+dot(); dash(); _delay_ms(DOT_LENGTH_MS * 2);
 }
 if (gpio_read(S_BUTTON_PORT, S_BUTTON_PIN) == GPIO_PIN_LOW) {
-dot(); dot(); dot(); _delay_ms(DOT_LENGTH_MS * 2);
+dash(); dot(); dot(); dot(); _delay_ms(DOT_LENGTH_MS * 2);
 }
 if (gpio_read(U_BUTTON_PORT, U_BUTTON_PIN) == GPIO_PIN_LOW) {
-dot(); dot(); dash(); _delay_ms(DOT_LENGTH_MS * 2);
+dash(); dot(); dash(); dot; _delay_ms(DOT_LENGTH_MS * 2);
 }
 }
 return 0;

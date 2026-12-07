@@ -57,12 +57,15 @@ int main(void) {
 			uint16_t pw = sensor_get_pulse_width();
 			uint16_t distance_cm = pw / 116; // Using integer division for approximation
             // A simple visual confirmation: blink the LED if we got a reading.
-            gpio_write(GPIO_PORT_D, 5, GPIO_PIN_HIGH);
-            
+           
+			if (distance_cm < 20) {
+				gpio_write(GPIO_PORT_D, 5, GPIO_PIN_HIGH);
+			}
+            else {
+				gpio_write(GPIO_PORT_D, 5, GPIO_PIN_LOW);
+			}
             // We'll replace this with proper processing in Activity 5.2
-            sensor_get_pulse_width(); 
 
-            gpio_write(GPIO_PORT_D, 5, GPIO_PIN_LOW);
         }
     }
 }
