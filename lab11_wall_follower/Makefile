@@ -1,7 +1,7 @@
 
 DEVICE     = atmega328p
 CLOCK      = 16000000
-PROGRAMMER = -c arduino -b 115200 -P COM12
+PROGRAMMER = -c arduino -b 115200 -P COM10
 
 TARGET = main
 SRC = $(wildcard *.c) $(wildcard drivers/*.c)
