@@ -27,8 +27,8 @@ volatile RobotState currentState = SCAN_RIGHT;
 volatile uint16_t g_target_distance_cm = TARGET_DISTANCE_CM;
 uint16_t EEMEM g_target_distance_eeprom;
 // Small straight-driving trim; adjust by 2-5 PWM after a straight test.
-#define LEFT_SPEED 90        // Base left motor PWM (0-255)
-#define RIGHT_SPEED 85       // Base right motor PWM (0-255)
+#define LEFT_SPEED 80      // Base left motor PWM (0-255)
+#define RIGHT_SPEED 95     // Base right motor PWM (0-255)
 #define MIN_DRIVE_PWM 65     // Raise if a wheel stalls at low PWM
 
 // Continuous wall correction (PWM units per cm).
